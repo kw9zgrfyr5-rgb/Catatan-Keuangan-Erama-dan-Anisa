@@ -27,9 +27,10 @@
                 </div>
                 <span class="font-black tracking-wider text-sm">Finansialku</span>
             </div>
-            <div class="flex items-center gap-4 text-xs font-medium text-blue-100">
-                <span onclick="gantiTab('home')" id="navHomeText" class="hover:text-white cursor-pointer font-bold underline"><i class="fa-solid fa-house mr-1"></i>Home</span>
-                <span onclick="gantiTab('zakat')" id="navZakatText" class="hover:text-white cursor-pointer"><i class="fa-solid fa-hand-holding-heart mr-1"></i>Zakat</span>
+            <div class="flex items-center gap-3 text-xs font-medium text-blue-100">
+                <span onclick="gantiTab('home')" id="navHomeText" class="hover:text-white cursor-pointer font-bold underline">Home</span>
+                <span onclick="gantiTab('laporan')" id="navLaporanText" class="hover:text-white cursor-pointer">Laporan</span>
+                <span onclick="gantiTab('zakat')" id="navZakatText" class="hover:text-white cursor-pointer">Zakat</span>
             </div>
         </div>
     </header>
@@ -44,7 +45,7 @@
             </div>
         </div>
 
-        <!-- ================= HALAMAN HOME ================= -->
+        <!-- ================= 1. HALAMAN HOME ================= -->
         <div id="viewHome" class="space-y-4">
             <!-- KARTU SALDO MENGAMBANG -->
             <div class="bg-white p-5 rounded-2xl shadow-lg border border-slate-100 space-y-3">
@@ -70,17 +71,17 @@
                     </div>
                     <span class="text-[10px] font-semibold text-slate-600">Catat</span>
                 </button>
+                <button onclick="gantiTab('laporan')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg group-hover:bg-indigo-600 group-hover:text-white transition shadow-2xs">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <span class="text-[10px] font-semibold text-slate-600">Laporan</span>
+                </button>
                 <button onclick="gantiTab('zakat')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition shadow-2xs">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                     </div>
                     <span class="text-[10px] font-semibold text-slate-600">Zakat</span>
-                </button>
-                <button onclick="document.getElementById('filterDompet').focus()" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg group-hover:bg-amber-600 group-hover:text-white transition shadow-2xs">
-                        <i class="fa-solid fa-vault"></i>
-                    </div>
-                    <span class="text-[10px] font-semibold text-slate-600">Dompet</span>
                 </button>
                 <button onclick="resetDataTotal()" class="flex flex-col items-center gap-1.5 group cursor-pointer">
                     <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg group-hover:bg-rose-600 group-hover:text-white transition shadow-2xs">
@@ -91,10 +92,10 @@
             </div>
 
             <!-- RINGKASAN GRAFIK KECIL -->
-            <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 flex items-center justify-between gap-4">
+            <div onclick="gantiTab('laporan')" class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-50 transition">
                 <div>
-                    <h3 class="text-xs font-bold text-slate-800">Proporsi Pengeluaran</h3>
-                    <p class="text-[10px] text-slate-400">Berdasarkan kategori bulan ini.</p>
+                    <h3 class="text-xs font-bold text-slate-800">Proporsi Pengeluaran <i class="fa-solid fa-chevron-right text-[10px] text-blue-600 ml-1"></i></h3>
+                    <p class="text-[10px] text-slate-400">Ketuk untuk melihat laporan lengkap bulan ini.</p>
                 </div>
                 <div class="w-16 h-16 flex-shrink-0">
                     <canvas id="grafikKategori"></canvas>
@@ -118,12 +119,62 @@
                     </div>
                     <span id="totalItemText" class="text-[10px] font-bold text-slate-400 uppercase">0 Item</span>
                 </div>
-                <!-- CONTAINER MUTASI HARIAN -->
                 <div id="mobileList" class="p-3 space-y-3"></div>
             </div>
         </div>
 
-        <!-- ================= HALAMAN ZAKAT ================= -->
+        <!-- ================= 2. HALAMAN LAPORAN BULANAN ================= -->
+        <div id="viewLaporan" class="hidden space-y-4">
+            <!-- FILTER PERIODE LAPORAN -->
+            <div class="bg-white p-4 rounded-2xl shadow-lg border border-slate-100 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-800"><i class="fa-solid fa-file-invoice-dollar text-blue-600 mr-1.5"></i> Laporan Keuangan</span>
+                    <select id="filterBulanLaporan" onchange="perbaruiTampilanLaporan()" class="p-1.5 text-xs border border-blue-200 rounded-xl bg-blue-50 text-blue-700 font-bold focus:outline-blue-500">
+                        <option value="Semua">Semua Periode</option>
+                    </select>
+                </div>
+
+                <!-- 3 KOTAK RINGKASAN ARUS KAS -->
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                        <div class="text-[10px] text-emerald-700 font-semibold">Total Pemasukan</div>
+                        <div id="lapPemasukan" class="text-sm font-black text-emerald-700 mt-0.5">Rp 0</div>
+                    </div>
+                    <div class="p-3 bg-rose-50 rounded-xl border border-rose-100">
+                        <div class="text-[10px] text-rose-700 font-semibold">Total Pengeluaran</div>
+                        <div id="lapPengeluaran" class="text-sm font-black text-rose-700 mt-0.5">Rp 0</div>
+                    </div>
+                </div>
+
+                <!-- SELISIH / ARUS KAS BERSIH -->
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70 flex justify-between items-center">
+                    <div>
+                        <div class="text-[10px] font-bold text-slate-500 uppercase">Selisih (Surplus / Defisit)</div>
+                        <div id="lapStatusRasio" class="text-[10px] text-slate-400 mt-0.5">Rasio pengeluaran: 0%</div>
+                    </div>
+                    <div id="lapSelisih" class="text-sm font-black text-blue-600">Rp 0</div>
+                </div>
+            </div>
+
+            <!-- RINCIAN PENGELUARAN PER KATEGORI -->
+            <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 space-y-3">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <h3 class="text-xs font-bold text-slate-800"><i class="fa-solid fa-layer-group text-indigo-600 mr-1.5"></i> Pengeluaran Buat Apa Saja?</h3>
+                    <span class="text-[10px] text-slate-400 font-medium">Terbesar ke terkecil</span>
+                </div>
+                <div id="lapKategoriList" class="space-y-3"></div>
+            </div>
+
+            <!-- RINGKASAN PER DOMPET -->
+            <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 space-y-3">
+                <h3 class="text-xs font-bold text-slate-800 border-b border-slate-100 pb-2">
+                    <i class="fa-solid fa-wallet text-amber-500 mr-1.5"></i> Aktivitas Per Dompet
+                </h3>
+                <div id="lapDompetList" class="space-y-2.5 text-xs"></div>
+            </div>
+        </div>
+
+        <!-- ================= 3. HALAMAN ZAKAT ================= -->
         <div id="viewZakat" class="hidden space-y-4">
             <!-- KARTU RINGKASAN ZAKAT -->
             <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-lg space-y-3">
@@ -139,19 +190,22 @@
                     <span class="text-xs text-white font-bold uppercase tracking-wider">Sisa Zakat Siap Salur</span>
                     <span id="zakatSisaSalur" class="text-base sm:text-lg font-black text-amber-300">Rp 0</span>
                 </div>
-                <button onclick="toggleModalZakat(true)" class="w-full bg-white text-emerald-700 font-bold py-2.5 rounded-xl shadow-md transition hover:bg-emerald-50 flex items-center justify-center gap-1.5 text-xs cursor-pointer mt-2">
-                    <i class="fa-solid fa-hands-holding-child"></i> Salurkan Zakat
-                </button>
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                    <button onclick="toggleModalSaldoZakat(true)" class="bg-emerald-800/60 hover:bg-emerald-800 text-white border border-emerald-400/30 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 text-[11px] cursor-pointer">
+                        <i class="fa-solid fa-plus-circle"></i> Saldo Zakat Lalu
+                    </button>
+                    <button onclick="toggleModalZakat(true)" class="bg-white hover:bg-emerald-50 text-emerald-700 font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-1.5 text-[11px] cursor-pointer">
+                        <i class="fa-solid fa-hands-holding-child"></i> Salurkan Zakat
+                    </button>
+                </div>
             </div>
 
-            <!-- EDUKASI ZAKAT PENGHASILAN -->
-            <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 space-y-2">
-                <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-info text-emerald-600"></i> Panduan Singkat Zakat Penghasilan
-                </h3>
-                <p class="text-[11px] text-slate-500 leading-relaxed">
-                    Zakat profesi/penghasilan dikeluarkan sebesar <strong class="text-slate-700">2,5%</strong> dari pendapatan bersih atau kotor setiap kali menerima honor/gaji, jika telah mencapai nisab (setara 85 gram emas per tahun). Melalui aplikasi ini, centang opsi zakat saat mencatat pemasukan agar otomatis terakumulasi di sini!
-                </p>
+            <!-- RIWAYAT SALDO ZAKAT BULAN LALU (JIKA ADA) -->
+            <div id="boxSaldoAwalZakat" class="hidden bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden">
+                <div class="p-3.5 border-b border-slate-100 bg-emerald-50/60 flex items-center justify-between">
+                    <span class="text-xs font-bold text-emerald-800"><i class="fa-solid fa-piggy-bank mr-1"></i> Akumulasi Zakat Bulan Sebelumnya</span>
+                </div>
+                <div id="saldoAwalZakatList" class="divide-y divide-slate-100 p-3 space-y-2"></div>
             </div>
 
             <!-- RIWAYAT PENYALURAN ZAKAT -->
@@ -162,11 +216,21 @@
                 </div>
                 <div id="zakatListContainer" class="divide-y divide-slate-100 p-3 space-y-2"></div>
             </div>
+
+            <!-- EDUKASI ZAKAT PENGHASILAN -->
+            <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 space-y-2">
+                <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-emerald-600"></i> Panduan Singkat Zakat Penghasilan
+                </h3>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                    Zakat penghasilan dikeluarkan sebesar <strong class="text-slate-700">2,5%</strong> dari pendapatan saat menerima honor/gaji (jika mencapai nisab setara 85 gram emas per tahun). Gunakan tombol <strong>"Saldo Zakat Lalu"</strong> jika ingin menambahkan titipan zakat dari bulan-bulan sebelumnya tanpa mengubah saldo utama di halaman Home.
+                </p>
+            </div>
         </div>
 
     </div>
 
-    <!-- MODAL POPUP FORM INPUT TRANSAKSI -->
+    <!-- MODAL 1: INPUT TRANSAKSI HARIAN -->
     <div id="formModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end justify-center transition-all">
         <div class="bg-white w-full max-w-md rounded-t-3xl p-5 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -218,7 +282,6 @@
                     </div>
                 </div>
 
-                <!-- CHECKBOX ZAKAT -->
                 <div id="containerZakatCheck" class="hidden p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2.5">
                     <input type="checkbox" id="hitungZakat" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500 cursor-pointer">
                     <label for="hitungZakat" class="text-xs font-bold text-emerald-800 cursor-pointer">
@@ -233,7 +296,41 @@
         </div>
     </div>
 
-    <!-- MODAL POPUP PENYALURAN ZAKAT -->
+    <!-- MODAL 2: SALDO ZAKAT BULAN LALU -->
+    <div id="modalSaldoZakat" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end justify-center transition-all">
+        <div class="bg-white w-full max-w-md rounded-t-3xl p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                    <i class="fa-solid fa-piggy-bank text-emerald-600"></i> Tambah Saldo Zakat Bulan Lalu
+                </h3>
+                <button onclick="toggleModalSaldoZakat(false)" class="text-slate-400 hover:text-slate-600 p-1 text-sm cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <form id="formSaldoAwalZakat" class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Tanggal Pencatatan</label>
+                    <input type="date" id="szTanggal" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nominal Zakat 2,5% (Rp)</label>
+                    <input type="number" id="szNominalZakat" placeholder="Contoh: 417250" oninput="hitungOtomatisSumber()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-emerald-700" required>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Dari Total Pemasukan Sebesar (Otomatis 40x)</label>
+                    <input type="number" id="szSumberPemasukan" placeholder="Otomatis terhitung (16690000)" class="w-full p-2.5 bg-slate-100 border border-slate-200 rounded-xl text-xs text-slate-600" required>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Keterangan Periode / Sumber</label>
+                    <input type="text" id="szKeterangan" placeholder="Misal: Akumulasi zakat bulan Okt - Nov" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
+                </div>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-1.5 text-xs cursor-pointer mt-2">
+                    <i class="fa-solid fa-check"></i> Tambahkan ke Tabungan Zakat
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: PENYALURAN ZAKAT -->
     <div id="modalZakat" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end justify-center transition-all">
         <div class="bg-white w-full max-w-md rounded-t-3xl p-5 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-2">
@@ -254,7 +351,7 @@
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Tujuan Penyaluran</label>
-                    <input type="text" id="zakatTujuan" placeholder="Misal: Baznas / Fakir Miskin RW 06 / TPQ" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
+                    <input type="text" id="zakatTujuan" placeholder="Misal: Baznas / Fakir Miskin / TPQ" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Catatan (Opsional)</label>
@@ -267,31 +364,38 @@
         </div>
     </div>
 
-    <!-- BOTTOM NAVIGATION BAR -->
-    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-2 px-6 flex justify-around items-center z-40 max-w-md mx-auto shadow-lg">
-        <button onclick="gantiTab('home')" class="flex flex-col items-center text-blue-600 gap-0.5 cursor-pointer">
+    <!-- BOTTOM NAVIGATION BAR (4 TOMBOL SEIMBANG) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-2 px-4 flex justify-around items-center z-40 max-w-md mx-auto shadow-lg">
+        <button onclick="gantiTab('home')" id="btnNavHome" class="flex flex-col items-center text-blue-600 gap-0.5 cursor-pointer">
             <i class="fa-solid fa-house text-base"></i>
             <span class="text-[9px] font-bold">Home</span>
+        </button>
+        <button onclick="gantiTab('laporan')" id="btnNavLaporan" class="flex flex-col items-center text-slate-400 hover:text-indigo-600 gap-0.5 cursor-pointer">
+            <i class="fa-solid fa-chart-pie text-base"></i>
+            <span class="text-[9px] font-medium">Laporan</span>
         </button>
         <button onclick="toggleModalForm(true)" class="flex flex-col items-center text-white bg-blue-600 w-12 h-12 rounded-full -mt-6 shadow-md justify-center text-lg hover:bg-blue-700 transition cursor-pointer border-4 border-white">
             <i class="fa-solid fa-plus"></i>
         </button>
-        <button onclick="gantiTab('zakat')" class="flex flex-col items-center text-slate-400 hover:text-emerald-600 gap-0.5 cursor-pointer">
+        <button onclick="gantiTab('zakat')" id="btnNavZakat" class="flex flex-col items-center text-slate-400 hover:text-emerald-600 gap-0.5 cursor-pointer">
             <i class="fa-solid fa-hand-holding-heart text-base"></i>
             <span class="text-[9px] font-medium">Zakat</span>
         </button>
     </div>
 
     <script>
-        // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT BARU DI SINI
+        // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT KAMU DI SINI
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4FvKK-mAZ9tlN7lsOw9oEn0JCf0LIA8oGLJQibxw4DcwEzUae2javNM7SSQ_3x4nIUA/exec"; 
 
         let daftarTransaksi = [];
         let daftarPenyaluranZakat = [];
+        let daftarSaldoAwalZakat = [];
         
         const daftarKategori = ['Jajan', 'Makan', 'Bensin', 'Sosial', 'Rumah Tangga', 'Belanja', 'Liburan', 'Lain-lain'];
         const ikonKategori = { 'Jajan': '🍿', 'Makan': '🍔', 'Bensin': '⛽', 'Sosial': '🤝', 'Rumah Tangga': '🏠', 'Belanja': '🛍️', 'Liburan': '✈️', 'Lain-lain': '🌀', 'Pemasukan': '💰' };
+        const warnaKategori = { 'Jajan': 'bg-blue-500', 'Makan': 'bg-rose-500', 'Bensin': 'bg-amber-500', 'Sosial': 'bg-emerald-500', 'Rumah Tangga': 'bg-purple-500', 'Belanja': 'bg-orange-500', 'Liburan': 'bg-pink-500', 'Lain-lain': 'bg-slate-500' };
         const ikonDompet = { 'Dompet Bersama': '🏦', 'Pribadi Suami': '👨', 'Pribadi Istri': '👩', 'Adek Prana': '👶' };
+        const namaDompetLengkap = { 'Dompet Bersama': 'Dompet Bersama', 'Pribadi Suami': 'Dompet Erama', 'Pribadi Istri': 'Dompet Anisa', 'Adek Prana': 'Tabungan Prana' };
 
         const ctx = document.getElementById('grafikKategori').getContext('2d');
         const grafik = new Chart(ctx, {
@@ -307,7 +411,7 @@
         });
 
         function formatRupiah(angka) { 
-            const absNominal = Math.abs(parseInt(angka));
+            const absNominal = Math.abs(Math.round(parseFloat(angka || 0)));
             return 'Rp ' + absNominal.toLocaleString('id-ID'); 
         }
         function formatTanggalIndo(tglStr) { return new Date(tglStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }); }
@@ -315,12 +419,19 @@
         function showLoading(status) { document.getElementById('loading').classList.toggle('hidden', !status); }
         
         function gantiTab(tab) {
-            const isHome = (tab === 'home');
-            document.getElementById('viewHome').classList.toggle('hidden', !isHome);
-            document.getElementById('viewZakat').classList.toggle('hidden', isHome);
+            document.getElementById('viewHome').classList.toggle('hidden', tab !== 'home');
+            document.getElementById('viewLaporan').classList.toggle('hidden', tab !== 'laporan');
+            document.getElementById('viewZakat').classList.toggle('hidden', tab !== 'zakat');
             
-            document.getElementById('navHomeText').className = isHome ? "hover:text-white cursor-pointer font-bold underline" : "hover:text-white cursor-pointer";
-            document.getElementById('navZakatText').className = !isHome ? "hover:text-white cursor-pointer font-bold underline" : "hover:text-white cursor-pointer";
+            document.getElementById('navHomeText').className = tab === 'home' ? "hover:text-white cursor-pointer font-bold underline" : "hover:text-white cursor-pointer";
+            document.getElementById('navLaporanText').className = tab === 'laporan' ? "hover:text-white cursor-pointer font-bold underline" : "hover:text-white cursor-pointer";
+            document.getElementById('navZakatText').className = tab === 'zakat' ? "hover:text-white cursor-pointer font-bold underline" : "hover:text-white cursor-pointer";
+
+            document.getElementById('btnNavHome').className = tab === 'home' ? "flex flex-col items-center text-blue-600 gap-0.5 cursor-pointer font-bold" : "flex flex-col items-center text-slate-400 gap-0.5 cursor-pointer";
+            document.getElementById('btnNavLaporan').className = tab === 'laporan' ? "flex flex-col items-center text-indigo-600 gap-0.5 cursor-pointer font-bold" : "flex flex-col items-center text-slate-400 gap-0.5 cursor-pointer";
+            document.getElementById('btnNavZakat').className = tab === 'zakat' ? "flex flex-col items-center text-emerald-600 gap-0.5 cursor-pointer font-bold" : "flex flex-col items-center text-slate-400 gap-0.5 cursor-pointer";
+
+            if (tab === 'laporan') perbaruiTampilanLaporan();
             window.scrollTo({top: 0, behavior: 'smooth'});
         }
 
@@ -330,6 +441,18 @@
                 document.getElementById('tanggal').value = new Date().toISOString().split('T')[0];
                 sesuaiFormKategori();
             }
+        }
+
+        function toggleModalSaldoZakat(buka) {
+            document.getElementById('modalSaldoZakat').classList.toggle('hidden', !buka);
+            if(buka) {
+                document.getElementById('szTanggal').value = new Date().toISOString().split('T')[0];
+            }
+        }
+
+        function hitungOtomatisSumber() {
+            const zakatVal = parseFloat(document.getElementById('szNominalZakat').value || 0);
+            document.getElementById('szSumberPemasukan').value = zakatVal > 0 ? Math.round(zakatVal * 40) : '';
         }
 
         function toggleModalZakat(buka) {
@@ -366,28 +489,47 @@
                 
                 daftarTransaksi = hasil.transaksi || [];
                 daftarPenyaluranZakat = hasil.penyaluranZakat || [];
+                daftarSaldoAwalZakat = hasil.saldoAwalZakat || [];
 
                 daftarTransaksi.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
                 daftarPenyaluranZakat.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+                daftarSaldoAwalZakat.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
 
                 perbaruiDropdownBulan();
                 perbaruiTampilan();
+                perbaruiTampilanLaporan();
                 perbaruiTampilanZakat();
             } catch (err) { console.error(err); } 
             finally { showLoading(false); }
         }
 
         function perbaruiDropdownBulan() {
-            const selectBulan = document.getElementById('filterBulan');
-            const terpilih = selectBulan.value;
+            const selectBulanHome = document.getElementById('filterBulan');
+            const selectBulanLap = document.getElementById('filterBulanLaporan');
+            const terpilihHome = selectBulanHome.value;
+            const terpilihLap = selectBulanLap.value;
+
             let bulanUnik = [];
             daftarTransaksi.forEach(t => {
                 const bln = dapatkanBulanTahun(t.tanggal);
                 if(bln && !bulanUnik.includes(bln)) bulanUnik.push(bln);
             });
-            selectBulan.innerHTML = '<option value="Semua">Semua Bulan</option>';
-            bulanUnik.forEach(b => { selectBulan.innerHTML += `<option value="${b}">${b}</option>`; });
-            selectBulan.value = terpilih;
+
+            selectBulanHome.innerHTML = '<option value="Semua">Semua Bulan</option>';
+            selectBulanLap.innerHTML = '<option value="Semua">Semua Periode</option>';
+            
+            bulanUnik.forEach(b => { 
+                selectBulanHome.innerHTML += `<option value="${b}">${b}</option>`;
+                selectBulanLap.innerHTML += `<option value="${b}">${b}</option>`;
+            });
+
+            if (bulanUnik.includes(terpilihHome)) selectBulanHome.value = terpilihHome;
+            // Default laporan ke bulan terbaru jika tersedia
+            if (terpilihLap !== "Semua" && bulanUnik.includes(terpilihLap)) {
+                selectBulanLap.value = terpilihLap;
+            } else if (bulanUnik.length > 0 && terpilihLap === "Semua") {
+                selectBulanLap.value = bulanUnik[0];
+            }
         }
 
         function perbaruiTampilan() {
@@ -440,19 +582,14 @@
 
             for (let tanggal in groupedByDate) {
                 const dataHari = groupedByDate[tanggal];
-                
                 const groupDiv = document.createElement('div');
                 groupDiv.className = "bg-slate-50 border border-slate-100 rounded-xl p-3 space-y-2";
                 
                 let ringkasanHariHtml = `<div class="flex justify-between items-center pb-2 border-b border-slate-200/60 text-[11px]">
                     <span class="font-bold text-slate-700"><i class="fa-regular fa-calendar text-blue-600 mr-1"></i> ${formatTanggalIndo(tanggal)}</span>
                     <div class="flex gap-2 text-[10px] font-semibold">`;
-                if (dataHari.totalMasukHariIni > 0) {
-                    ringkasanHariHtml += `<span class="text-emerald-600">+${formatRupiah(dataHari.totalMasukHariIni)}</span>`;
-                }
-                if (dataHari.totalKeluarHariIni > 0) {
-                    ringkasanHariHtml += `<span class="text-rose-600">-${formatRupiah(dataHari.totalKeluarHariIni)}</span>`;
-                }
+                if (dataHari.totalMasukHariIni > 0) ringkasanHariHtml += `<span class="text-emerald-600">+${formatRupiah(dataHari.totalMasukHariIni)}</span>`;
+                if (dataHari.totalKeluarHariIni > 0) ringkasanHariHtml += `<span class="text-rose-600">-${formatRupiah(dataHari.totalKeluarHariIni)}</span>`;
                 ringkasanHariHtml += `</div></div>`;
 
                 let itemsHtml = `<div class="divide-y divide-slate-100 space-y-1.5">`;
@@ -489,25 +626,113 @@
                 mobileList.appendChild(groupDiv);
             }
 
-            document.getElementById('totalPemasukan').innerText = 'Rp ' + totalPemasukanBulanIni.toLocaleString('id-ID');
-            document.getElementById('totalPengeluaranCard').innerText = '-Rp ' + totalPengeluaranBulanIni.toLocaleString('id-ID');
+            document.getElementById('totalPemasukan').innerText = formatRupiah(totalPemasukanBulanIni);
+            document.getElementById('totalPengeluaranCard').innerText = '-' + formatRupiah(totalPengeluaranBulanIni);
             
             const saldoBersih = totalPemasukanBulanIni - totalPengeluaranBulanIni;
-            const elSaldo = document.getElementById('sisaSaldo');
-            elSaldo.innerText = (saldoBersih < 0 ? '- ' : '') + 'Rp ' + Math.abs(saldoBersih).toLocaleString('id-ID');
+            document.getElementById('sisaSaldo').innerText = (saldoBersih < 0 ? '- ' : '') + formatRupiah(saldoBersih);
 
             document.getElementById('totalItemText').innerText = hitungItem + " Item";
             grafik.data.datasets[0].data = dataGrafik;
             grafik.update();
         }
 
+        // LOGIKA HALAMAN LAPORAN BULANAN
+        function perbaruiTampilanLaporan() {
+            const periode = document.getElementById('filterBulanLaporan').value;
+            let totalMasuk = 0;
+            let totalKeluar = 0;
+            let rekapKategori = {};
+            let rekapDompet = {
+                'Dompet Bersama': { masuk: 0, keluar: 0 },
+                'Pribadi Suami': { masuk: 0, keluar: 0 },
+                'Pribadi Istri': { masuk: 0, keluar: 0 },
+                'Adek Prana': { masuk: 0, keluar: 0 }
+            };
+
+            daftarTransaksi.forEach(t => {
+                const blnTx = dapatkanBulanTahun(t.tanggal);
+                if (periode === "Semua" || periode === blnTx) {
+                    const nilai = parseInt(t.jumlah || 0);
+                    const isMasuk = (nilai < 0 || t.kategori === 'Pemasukan');
+                    const absNilai = Math.abs(nilai);
+
+                    if (isMasuk) {
+                        totalMasuk += absNilai;
+                        if (rekapDompet[t.dompet]) rekapDompet[t.dompet].masuk += absNilai;
+                    } else {
+                        totalKeluar += absNilai;
+                        rekapKategori[t.kategori] = (rekapKategori[t.kategori] || 0) + absNilai;
+                        if (rekapDompet[t.dompet]) rekapDompet[t.dompet].keluar += absNilai;
+                    }
+                }
+            });
+
+            const selisih = totalMasuk - totalKeluar;
+            const rasio = totalMasuk > 0 ? Math.round((totalKeluar / totalMasuk) * 100) : 0;
+
+            document.getElementById('lapPemasukan').innerText = formatRupiah(totalMasuk);
+            document.getElementById('lapPengeluaran').innerText = formatRupiah(totalKeluar);
+            
+            const elSelisih = document.getElementById('lapSelisih');
+            elSelisih.innerText = (selisih >= 0 ? '+ ' : '- ') + formatRupiah(selisih);
+            elSelisih.className = selisih >= 0 ? "text-sm font-black text-emerald-600" : "text-sm font-black text-rose-600";
+            document.getElementById('lapStatusRasio').innerText = `Rasio pengeluaran terhadap pemasukan: ${rasio}%`;
+
+            // Render Kategori Terbesar -> Terkecil
+            const katContainer = document.getElementById('lapKategoriList');
+            katContainer.innerHTML = '';
+            const sortedKat = Object.entries(rekapKategori).sort((a, b) => b[1] - a[1]);
+
+            if (sortedKat.length === 0) {
+                katContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">Belum ada catatan pengeluaran di periode ini.</p>`;
+            } else {
+                sortedKat.forEach(([kat, nominal]) => {
+                    const persen = totalKeluar > 0 ? Math.round((nominal / totalKeluar) * 100) : 0;
+                    const barColor = warnaKategori[kat] || 'bg-blue-500';
+                    katContainer.innerHTML += `
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="font-bold text-slate-700">${ikonKategori[kat] || '📌'} ${kat} <span class="text-[10px] font-normal text-slate-400">(${persen}%)</span></span>
+                                <span class="font-bold text-slate-800">${formatRupiah(nominal)}</span>
+                            </div>
+                            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                <div class="${barColor} h-2 rounded-full" style="width: ${persen}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            // Render Ringkasan Per Dompet
+            const dompetContainer = document.getElementById('lapDompetList');
+            dompetContainer.innerHTML = '';
+            for (let keyDompet in rekapDompet) {
+                const d = rekapDompet[keyDompet];
+                dompetContainer.innerHTML += `
+                    <div class="flex justify-between items-center p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                        <div class="font-bold text-slate-700">${ikonDompet[keyDompet]} ${namaDompetLengkap[keyDompet]}</div>
+                        <div class="text-right text-[11px]">
+                            <div class="text-emerald-600 font-semibold">+ ${formatRupiah(d.masuk)}</div>
+                            <div class="text-rose-600 font-semibold">- ${formatRupiah(d.keluar)}</div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
         function perbaruiTampilanZakat() {
             const zakatListContainer = document.getElementById('zakatListContainer');
+            const saldoAwalList = document.getElementById('saldoAwalZakatList');
+            const boxSaldoAwal = document.getElementById('boxSaldoAwalZakat');
+            
             zakatListContainer.innerHTML = '';
+            saldoAwalList.innerHTML = '';
             
             let totalZakatKumpul = 0;
             let totalZakatDisalurkan = 0;
 
+            // 1. Akumulasi dari pemasukan harian yang dicentang
             daftarTransaksi.forEach(t => {
                 if (t.zakat === "Ya") {
                     const nominalPemasukan = Math.abs(parseInt(t.jumlah || 0));
@@ -515,6 +740,31 @@
                 }
             });
 
+            // 2. Akumulasi dari Saldo Zakat Bulan Sebelumnya
+            boxSaldoAwal.classList.toggle('hidden', daftarSaldoAwalZakat.length === 0);
+            daftarSaldoAwalZakat.forEach((sz, idx) => {
+                const nomZakat = parseFloat(sz.nominalZakat || 0);
+                const sumberInc = parseFloat(sz.sumberPemasukan || 0);
+                totalZakatKumpul += nomZakat;
+
+                const row = document.createElement('div');
+                row.className = "flex justify-between items-center py-2 text-xs";
+                row.innerHTML = `
+                    <div class="min-w-0 pr-2">
+                        <div class="font-bold text-slate-800 truncate">${sz.keterangan}</div>
+                        <div class="text-[9px] text-slate-400 font-semibold mt-0.5">
+                            ${formatTanggalIndo(sz.tanggal)} • Dari pemasukan ${formatRupiah(sumberInc)}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <div class="font-bold text-emerald-600">+ ${formatRupiah(nomZakat)}</div>
+                        <button onclick="hapusSaldoAwalZakat(${idx})" class="text-slate-300 hover:text-rose-500 p-1 transition cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                    </div>
+                `;
+                saldoAwalList.appendChild(row);
+            });
+
+            // 3. Total Penyaluran
             daftarPenyaluranZakat.forEach((z, idx) => {
                 const nominalSalur = parseInt(z.nominal || 0);
                 totalZakatDisalurkan += nominalSalur;
@@ -547,6 +797,7 @@
         document.getElementById('filterBulan').addEventListener('change', perbaruiTampilan);
         document.getElementById('filterDompet').addEventListener('change', perbaruiTampilan);
 
+        // SUBMIT TRANSAKSI BARU
         document.getElementById('formPengeluaran').addEventListener('submit', function(e) {
             e.preventDefault();
             const jenis = document.getElementById('jenis').value;
@@ -569,6 +820,7 @@
             
             perbaruiDropdownBulan();
             perbaruiTampilan();
+            perbaruiTampilanLaporan();
             perbaruiTampilanZakat();
             
             document.getElementById('formPengeluaran').reset();
@@ -583,6 +835,33 @@
             });
         });
 
+        // SUBMIT SALDO AWAL ZAKAT (BULAN LALU)
+        document.getElementById('formSaldoAwalZakat').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const dataSaldoZakat = {
+                action: "tambah_saldo_zakat",
+                tanggal: document.getElementById('szTanggal').value,
+                nominalZakat: parseFloat(document.getElementById('szNominalZakat').value),
+                sumberPemasukan: parseFloat(document.getElementById('szSumberPemasukan').value),
+                keterangan: document.getElementById('szKeterangan').value
+            };
+
+            daftarSaldoAwalZakat.push(dataSaldoZakat);
+            daftarSaldoAwalZakat.sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+
+            perbaruiTampilanZakat();
+            document.getElementById('formSaldoAwalZakat').reset();
+            toggleModalSaldoZakat(false);
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dataSaldoZakat)
+            });
+        });
+
+        // SUBMIT PENYALURAN ZAKAT
         document.getElementById('formPenyaluranZakat').addEventListener('submit', function(e) {
             e.preventDefault();
             const dataZakatBaru = {
@@ -616,6 +895,7 @@
             daftarTransaksi.splice(indexGlobal, 1);
             perbaruiDropdownBulan();
             perbaruiTampilan();
+            perbaruiTampilanLaporan();
             perbaruiTampilanZakat();
 
             try {
@@ -629,6 +909,30 @@
                         jumlah: target.jumlah,
                         keperluan: target.keperluan,
                         dompet: target.dompet
+                    })
+                });
+            } catch (err) { console.error(err); } 
+            finally { showLoading(false); }
+        }
+
+        async function hapusSaldoAwalZakat(indexSz) {
+            if(!confirm("Hapus catatan saldo zakat bulan lalu ini?")) return;
+            const target = daftarSaldoAwalZakat[indexSz];
+            showLoading(true);
+
+            daftarSaldoAwalZakat.splice(indexSz, 1);
+            perbaruiTampilanZakat();
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: "delete_saldo_zakat",
+                        tanggal: target.tanggal,
+                        nominalZakat: target.nominalZakat,
+                        keterangan: target.keterangan
                     })
                 });
             } catch (err) { console.error(err); } 
@@ -664,8 +968,10 @@
             showLoading(true);
             daftarTransaksi = [];
             daftarPenyaluranZakat = [];
+            daftarSaldoAwalZakat = [];
             perbaruiDropdownBulan();
             perbaruiTampilan();
+            perbaruiTampilanLaporan();
             perbaruiTampilanZakat();
             try {
                 await fetch(SCRIPT_URL, {
