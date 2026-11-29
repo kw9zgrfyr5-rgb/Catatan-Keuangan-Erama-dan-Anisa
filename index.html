@@ -30,7 +30,7 @@
             <div class="flex items-center gap-3 text-xs font-medium text-blue-100">
                 <span onclick="gantiTab('home')" id="navHomeText" class="hover:text-white cursor-pointer font-bold underline">Home</span>
                 <span onclick="gantiTab('laporan')" id="navLaporanText" class="hover:text-white cursor-pointer">Laporan</span>
-                <span onclick="gantiTab('zakat')" id="navZakatText" class="hover:text-white cursor-pointer">Zakat</span>
+                <span onclick="gantiTab('zakat')" id="navZakatText" class="hover:text-white cursor-pointer">Sedekah</span>
             </div>
         </div>
     </header>
@@ -81,7 +81,7 @@
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:bg-emerald-600 group-hover:text-white transition shadow-2xs">
                         <i class="fa-solid fa-hand-holding-heart"></i>
                     </div>
-                    <span class="text-[10px] font-semibold text-slate-600">Zakat</span>
+                    <span class="text-[10px] font-semibold text-slate-600">Sedekah</span>
                 </button>
                 <button onclick="resetDataTotal()" class="flex flex-col items-center gap-1.5 group cursor-pointer">
                     <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg group-hover:bg-rose-600 group-hover:text-white transition shadow-2xs">
@@ -174,12 +174,12 @@
             </div>
         </div>
 
-        <!-- ================= 3. HALAMAN ZAKAT ================= -->
+        <!-- ================= 3. HALAMAN SEDEKAH PENGHASILAN ================= -->
         <div id="viewZakat" class="hidden space-y-4">
-            <!-- KARTU RINGKASAN ZAKAT -->
+            <!-- KARTU RINGKASAN SEDEKAH -->
             <div class="bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 rounded-2xl shadow-lg space-y-3">
                 <div class="flex justify-between items-center border-b border-emerald-500/40 pb-2.5">
-                    <span class="text-xs text-emerald-100 font-medium">Total Zakat Terkumpul (2,5%)</span>
+                    <span class="text-xs text-emerald-100 font-medium">Total Sedekah Terkumpul (Patokan 2,5%)</span>
                     <span id="zakatTotalKumpul" class="text-sm sm:text-base font-bold">Rp 0</span>
                 </div>
                 <div class="flex justify-between items-center border-b border-emerald-500/40 pb-2.5">
@@ -187,43 +187,43 @@
                     <span id="zakatTotalDisalurkan" class="text-sm sm:text-base font-bold text-amber-300">Rp 0</span>
                 </div>
                 <div class="flex justify-between items-center pt-1">
-                    <span class="text-xs text-white font-bold uppercase tracking-wider">Sisa Zakat Siap Salur</span>
+                    <span class="text-xs text-white font-bold uppercase tracking-wider">Sisa Sedekah Siap Salur</span>
                     <span id="zakatSisaSalur" class="text-base sm:text-lg font-black text-amber-300">Rp 0</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-2">
                     <button onclick="toggleModalSaldoZakat(true)" class="bg-emerald-800/60 hover:bg-emerald-800 text-white border border-emerald-400/30 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 text-[11px] cursor-pointer">
-                        <i class="fa-solid fa-plus-circle"></i> Saldo Zakat Lalu
+                        <i class="fa-solid fa-plus-circle"></i> Saldo Sedekah Lalu
                     </button>
                     <button onclick="toggleModalZakat(true)" class="bg-white hover:bg-emerald-50 text-emerald-700 font-bold py-2.5 rounded-xl shadow-md transition flex items-center justify-center gap-1.5 text-[11px] cursor-pointer">
-                        <i class="fa-solid fa-hands-holding-child"></i> Salurkan Zakat
+                        <i class="fa-solid fa-hands-holding-child"></i> Salurkan Sedekah
                     </button>
                 </div>
             </div>
 
-            <!-- RIWAYAT SALDO ZAKAT BULAN LALU (JIKA ADA) -->
+            <!-- RIWAYAT SALDO SEDEKAH BULAN LALU (JIKA ADA) -->
             <div id="boxSaldoAwalZakat" class="hidden bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden">
                 <div class="p-3.5 border-b border-slate-100 bg-emerald-50/60 flex items-center justify-between">
-                    <span class="text-xs font-bold text-emerald-800"><i class="fa-solid fa-piggy-bank mr-1"></i> Akumulasi Zakat Bulan Sebelumnya</span>
+                    <span class="text-xs font-bold text-emerald-800"><i class="fa-solid fa-piggy-bank mr-1"></i> Akumulasi Sedekah Bulan Sebelumnya</span>
                 </div>
                 <div id="saldoAwalZakatList" class="divide-y divide-slate-100 p-3 space-y-2"></div>
             </div>
 
-            <!-- RIWAYAT PENYALURAN ZAKAT -->
+            <!-- RIWAYAT PENYALURAN SEDEKAH -->
             <div class="bg-white rounded-2xl shadow-xs border border-slate-100 overflow-hidden">
                 <div class="p-3.5 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-history mr-1"></i> Riwayat Penyaluran Zakat</span>
+                    <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-history mr-1"></i> Riwayat Penyaluran Sedekah</span>
                     <span id="totalZakatItemText" class="text-[10px] font-bold text-slate-400 uppercase">0 Penyaluran</span>
                 </div>
                 <div id="zakatListContainer" class="divide-y divide-slate-100 p-3 space-y-2"></div>
             </div>
 
-            <!-- EDUKASI ZAKAT PENGHASILAN -->
+            <!-- CATATAN SEDEKAH PENGHASILAN -->
             <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-100 space-y-2">
                 <h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-info text-emerald-600"></i> Panduan Singkat Zakat Penghasilan
+                    <i class="fa-solid fa-circle-info text-emerald-600"></i> Catatan Sedekah Penghasilan
                 </h3>
                 <p class="text-[11px] text-slate-500 leading-relaxed">
-                    Zakat penghasilan dikeluarkan sebesar <strong class="text-slate-700">2,5%</strong> dari pendapatan saat menerima honor/gaji (jika mencapai nisab setara 85 gram emas per tahun). Gunakan tombol <strong>"Saldo Zakat Lalu"</strong> jika ingin menambahkan titipan zakat dari bulan-bulan sebelumnya tanpa mengubah saldo utama di halaman Home.
+                    Menu ini mencatat <strong class="text-slate-700">sedekah penghasilan</strong> (dengan patokan hitung 2,5% dari pemasukan yang ditandai sebagai pos sedekah) untuk menjaga kehati-hatian istilah ketika penghasilan belum mencapai nisab zakat. Gunakan tombol <strong>"Saldo Sedekah Lalu"</strong> untuk menambahkan akumulasi dari bulan-bulan sebelumnya tanpa mengubah saldo utama di halaman Home.
                 </p>
             </div>
         </div>
@@ -285,7 +285,7 @@
                 <div id="containerZakatCheck" class="hidden p-3 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2.5">
                     <input type="checkbox" id="hitungZakat" class="w-4 h-4 text-emerald-600 rounded border-emerald-300 focus:ring-emerald-500 cursor-pointer">
                     <label for="hitungZakat" class="text-xs font-bold text-emerald-800 cursor-pointer">
-                        Hitung sebagai Objek Zakat Penghasilan (2,5%)
+                        Sisihkan sebagai Sedekah Penghasilan (patokan 2,5%)
                     </label>
                 </div>
 
@@ -296,12 +296,12 @@
         </div>
     </div>
 
-    <!-- MODAL 2: SALDO ZAKAT BULAN LALU -->
+    <!-- MODAL 2: SALDO SEDEKAH BULAN LALU -->
     <div id="modalSaldoZakat" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end justify-center transition-all">
         <div class="bg-white w-full max-w-md rounded-t-3xl p-5 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                 <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-piggy-bank text-emerald-600"></i> Tambah Saldo Zakat Bulan Lalu
+                    <i class="fa-solid fa-piggy-bank text-emerald-600"></i> Tambah Saldo Sedekah Bulan Lalu
                 </h3>
                 <button onclick="toggleModalSaldoZakat(false)" class="text-slate-400 hover:text-slate-600 p-1 text-sm cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -312,7 +312,7 @@
                     <input type="date" id="szTanggal" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nominal Zakat 2,5% (Rp)</label>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Nominal Sedekah (Patokan 2,5% - Rp)</label>
                     <input type="number" id="szNominalZakat" placeholder="Contoh: 417250" oninput="hitungOtomatisSumber()" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-emerald-700" required>
                 </div>
                 <div>
@@ -321,21 +321,21 @@
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Keterangan Periode / Sumber</label>
-                    <input type="text" id="szKeterangan" placeholder="Misal: Akumulasi zakat bulan Okt - Nov" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
+                    <input type="text" id="szKeterangan" placeholder="Misal: Akumulasi sedekah penghasilan Okt - Nov" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
                 </div>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-1.5 text-xs cursor-pointer mt-2">
-                    <i class="fa-solid fa-check"></i> Tambahkan ke Tabungan Zakat
+                    <i class="fa-solid fa-check"></i> Tambahkan ke Tabungan Sedekah
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- MODAL 3: PENYALURAN ZAKAT -->
+    <!-- MODAL 3: PENYALURAN SEDEKAH -->
     <div id="modalZakat" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end justify-center transition-all">
         <div class="bg-white w-full max-w-md rounded-t-3xl p-5 shadow-2xl space-y-4">
             <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                 <h3 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                    <i class="fa-solid fa-hand-holding-heart text-emerald-600"></i> Catat Penyaluran Zakat
+                    <i class="fa-solid fa-hand-holding-heart text-emerald-600"></i> Catat Penyaluran Sedekah
                 </h3>
                 <button onclick="toggleModalZakat(false)" class="text-slate-400 hover:text-slate-600 p-1 text-sm cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -351,14 +351,14 @@
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Tujuan Penyaluran</label>
-                    <input type="text" id="zakatTujuan" placeholder="Misal: Baznas / Fakir Miskin / TPQ" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
+                    <input type="text" id="zakatTujuan" placeholder="Misal: Masjid / Fakir Miskin / TPQ" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs" required>
                 </div>
                 <div>
                     <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Catatan (Opsional)</label>
                     <input type="text" id="zakatCatatan" placeholder="Misal: Penyaluran bulan November" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                 </div>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-1.5 text-xs cursor-pointer mt-2">
-                    <i class="fa-solid fa-check"></i> Simpan Penyaluran Zakat
+                    <i class="fa-solid fa-check"></i> Simpan Penyaluran Sedekah
                 </button>
             </form>
         </div>
@@ -379,7 +379,7 @@
         </button>
         <button onclick="gantiTab('zakat')" id="btnNavZakat" class="flex flex-col items-center text-slate-400 hover:text-emerald-600 gap-0.5 cursor-pointer">
             <i class="fa-solid fa-hand-holding-heart text-base"></i>
-            <span class="text-[9px] font-medium">Zakat</span>
+            <span class="text-[9px] font-medium">Sedekah</span>
         </button>
     </div>
 
@@ -524,7 +524,6 @@
             });
 
             if (bulanUnik.includes(terpilihHome)) selectBulanHome.value = terpilihHome;
-            // Default laporan ke bulan terbaru jika tersedia
             if (terpilihLap !== "Semua" && bulanUnik.includes(terpilihLap)) {
                 selectBulanLap.value = terpilihLap;
             } else if (bulanUnik.length > 0 && terpilihLap === "Semua") {
@@ -596,7 +595,7 @@
                 dataHari.items.forEach(t => {
                     const warnaTeksJumlah = t.apakahPemasukan ? "text-emerald-600 font-bold" : "text-slate-800 font-bold";
                     const tandaDiferensiasi = t.apakahPemasukan ? "+ " : "- ";
-                    const badgeZakat = (t.zakat === "Ya") ? `<span class="bg-emerald-100 text-emerald-700 text-[8px] px-1.5 py-0.5 rounded font-bold ml-1">Zakat 2.5%</span>` : '';
+                    const badgeZakat = (t.zakat === "Ya") ? `<span class="bg-emerald-100 text-emerald-700 text-[8px] px-1.5 py-0.5 rounded font-bold ml-1">Sedekah 2,5%</span>` : '';
 
                     itemsHtml += `
                         <div class="flex justify-between items-center pt-1.5">
@@ -637,7 +636,6 @@
             grafik.update();
         }
 
-        // LOGIKA HALAMAN LAPORAN BULANAN
         function perbaruiTampilanLaporan() {
             const periode = document.getElementById('filterBulanLaporan').value;
             let totalMasuk = 0;
@@ -679,7 +677,6 @@
             elSelisih.className = selisih >= 0 ? "text-sm font-black text-emerald-600" : "text-sm font-black text-rose-600";
             document.getElementById('lapStatusRasio').innerText = `Rasio pengeluaran terhadap pemasukan: ${rasio}%`;
 
-            // Render Kategori Terbesar -> Terkecil
             const katContainer = document.getElementById('lapKategoriList');
             katContainer.innerHTML = '';
             const sortedKat = Object.entries(rekapKategori).sort((a, b) => b[1] - a[1]);
@@ -704,7 +701,6 @@
                 });
             }
 
-            // Render Ringkasan Per Dompet
             const dompetContainer = document.getElementById('lapDompetList');
             dompetContainer.innerHTML = '';
             for (let keyDompet in rekapDompet) {
@@ -732,7 +728,6 @@
             let totalZakatKumpul = 0;
             let totalZakatDisalurkan = 0;
 
-            // 1. Akumulasi dari pemasukan harian yang dicentang
             daftarTransaksi.forEach(t => {
                 if (t.zakat === "Ya") {
                     const nominalPemasukan = Math.abs(parseInt(t.jumlah || 0));
@@ -740,7 +735,6 @@
                 }
             });
 
-            // 2. Akumulasi dari Saldo Zakat Bulan Sebelumnya
             boxSaldoAwal.classList.toggle('hidden', daftarSaldoAwalZakat.length === 0);
             daftarSaldoAwalZakat.forEach((sz, idx) => {
                 const nomZakat = parseFloat(sz.nominalZakat || 0);
@@ -764,7 +758,6 @@
                 saldoAwalList.appendChild(row);
             });
 
-            // 3. Total Penyaluran
             daftarPenyaluranZakat.forEach((z, idx) => {
                 const nominalSalur = parseInt(z.nominal || 0);
                 totalZakatDisalurkan += nominalSalur;
@@ -797,7 +790,6 @@
         document.getElementById('filterBulan').addEventListener('change', perbaruiTampilan);
         document.getElementById('filterDompet').addEventListener('change', perbaruiTampilan);
 
-        // SUBMIT TRANSAKSI BARU
         document.getElementById('formPengeluaran').addEventListener('submit', function(e) {
             e.preventDefault();
             const jenis = document.getElementById('jenis').value;
@@ -835,7 +827,6 @@
             });
         });
 
-        // SUBMIT SALDO AWAL ZAKAT (BULAN LALU)
         document.getElementById('formSaldoAwalZakat').addEventListener('submit', function(e) {
             e.preventDefault();
             const dataSaldoZakat = {
@@ -861,7 +852,6 @@
             });
         });
 
-        // SUBMIT PENYALURAN ZAKAT
         document.getElementById('formPenyaluranZakat').addEventListener('submit', function(e) {
             e.preventDefault();
             const dataZakatBaru = {
@@ -916,7 +906,7 @@
         }
 
         async function hapusSaldoAwalZakat(indexSz) {
-            if(!confirm("Hapus catatan saldo zakat bulan lalu ini?")) return;
+            if(!confirm("Hapus catatan saldo sedekah bulan lalu ini?")) return;
             const target = daftarSaldoAwalZakat[indexSz];
             showLoading(true);
 
@@ -940,7 +930,7 @@
         }
 
         async function hapusPenyaluranZakat(indexZakat) {
-            if(!confirm("Hapus riwayat penyaluran zakat ini?")) return;
+            if(!confirm("Hapus riwayat penyaluran sedekah ini?")) return;
             const target = daftarPenyaluranZakat[indexZakat];
             showLoading(true);
 
@@ -964,7 +954,7 @@
         }
 
         async function resetDataTotal() {
-            if(!confirm("⚠️ Hapus TOTAL seluruh catatan keuangan dan zakat di Google Sheets?")) return;
+            if(!confirm("⚠️ Hapus TOTAL seluruh catatan keuangan dan sedekah di Google Sheets?")) return;
             showLoading(true);
             daftarTransaksi = [];
             daftarPenyaluranZakat = [];
